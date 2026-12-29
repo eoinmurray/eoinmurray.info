@@ -9,8 +9,8 @@ Use the Demolab revision pinned in [the Pages workflow](.github/workflows/pages.
 in a local `.demolab/` checkout. Run these commands from the site root with uv.
 
 ```sh
-uv run --locked --project .demolab/publishing .demolab/publishing/serve.py dev --port 3007
-uv run --locked --project .demolab/publishing .demolab/publishing/build.py
+uv run --locked --project .demolab/publishing .demolab/publishing/serve.py dev --config "$PWD/demolab.yaml" --port 3007
+uv run --locked --project .demolab/publishing .demolab/publishing/build.py --config "$PWD/demolab.yaml"
 ```
 
 ## Deployment

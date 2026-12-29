@@ -34,7 +34,7 @@ jobs:
       - name: Test publisher and build site
         run: |
           uv run --locked --project .demolab/publishing python -m unittest discover -s .demolab/publishing
-          uv run --locked --project .demolab/publishing .demolab/publishing/build.py
+          uv run --locked --project .demolab/publishing .demolab/publishing/build.py --config "$GITHUB_WORKSPACE/demolab.yaml"
           test "$(cat .build/site/CNAME)" = eoinmurray.info
       - uses: actions/upload-pages-artifact@v4
         with:
