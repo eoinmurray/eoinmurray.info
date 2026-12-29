@@ -7,48 +7,48 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
         with:
-          node-version: '22'
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+          persist-credentials: false
+      - name: Check out Demolab 8.1.0
+        uses: actions/checkout@v5
         with:
-          bun-version: latest
-
-      - name: Install deps
-        run: bun install --frozen-lockfile
-
-      - name: Build
-        run: bun run build
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+          repository: eoinmurray/demolab
+          ref: 94d92a859521093c4201ed3c87611dfee3c635d0
+          path: .demolab
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
         with:
-          path: dist
+          python-version: '3.12'
+          cache-dependency-glob: .demolab/publishing/uv.lock
+      - name: Test publisher and build site
+        run: |
+          uv run --locked --project .demolab/publishing python -m unittest discover -s .demolab/publishing
+          uv run --locked --project .demolab/publishing .demolab/publishing/build.py
+          test "$(cat .build/site/CNAME)" = eoinmurray.info
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .build/site
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4

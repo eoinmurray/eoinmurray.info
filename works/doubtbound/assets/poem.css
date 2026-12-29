@@ -1,0 +1,10 @@
+body[data-format="blog"] article > p {
+  break-inside: avoid;
+  font-size: 1em;
+  line-height: 1.5;
+}
+article > p span {
+  display: block;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}

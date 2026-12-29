@@ -1,0 +1,22 @@
+:root {
+  --ink: #222;
+  --red: #872d32;
+}
+
+h1 { margin: 0; font-size: 32px; }
+a { text-decoration-thickness: 1px; }
+header .meta { margin: 8px 0 0; }
+
+@media screen {
+  main { width: min(100% - 44px, 580px); font-size: 17px; padding-top: clamp(32px, 5vw, 64px); }
+  h1 { font-size: 29px; }
+  header .meta { font-size: 14px; }
+}
+
+@media screen and (max-width: 650px) {
+  main { font-size: 16px; }
+}
+
+@media screen and (min-width: 1024px) {
+  main { margin-left: 25%; }
+}

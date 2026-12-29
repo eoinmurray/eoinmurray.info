@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ catalogue.description }}">
+  <meta name="demolab-version" content="{{ catalogue.demolab_version }}">
+  <title>{{ catalogue.title }}</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./assets/tokens.css">
+  <link rel="stylesheet" href="./assets/base.css">
+  <link rel="stylesheet" href="./assets/homepage.css">
+</head>
+<body>
+  <a class="skip-link" href="#reports">Skip to works</a>
+  <main>
+    <header>
+      <h1>{{ catalogue.title }}</h1>
+      {% for report in reports if report.id == 'about' %}
+      <a href="{{ report_base }}{{ report.id }}/">{{ report.title }}</a>
+      {% endfor %}
+    </header>
+    <ul id="reports" aria-label="Works">
+      {% for report in reports if report.id not in ['about', 'cv'] %}
+      <li><a href="{{ report_base }}{{ report.id }}/">{{ report.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>

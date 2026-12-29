@@ -1,0 +1,30 @@
+schema_version: 1
+
+publishing:
+  homepage: homepage
+  custom_domain: eoinmurray.info
+  title: Eoin Murray
+  description: Selected works by Eoin Murray.
+  redirects:
+    wo001: doubtbound
+    poem: doubtbound
+    wo02: about
+
+reports:
+  - id: doubtbound
+    path: works/doubtbound
+    format: blog
+    date: 2026-12-29
+    publish: true
+  - id: about
+    path: works/about
+    title: About
+    format: blog
+    date: 2026-12-29
+    publish: true
+  - id: cv
+    path: works/cv
+    title: CV
+    format: blog
+    date: 2026-12-29
+    publish: true

@@ -1,0 +1,19 @@
+main {
+  width: min(100% - 48px, 580px);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 64px);
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  main { margin-left: 25%; }
+}
+
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1em; }
+h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 1.5rem); letter-spacing: -.025em; }
+a { color: var(--ink); text-decoration-thickness: 1px; }
+a:is(:hover, :focus-visible) { color: var(--red); }
+ul { margin: 2em 0 0; padding: 0; list-style: none; }
+li { margin: 0; padding: 0; }
+li + li { margin-top: .35em; }

@@ -1,17 +1,19 @@
 # eoinmurray.info
 
-Personal site built with [Astro](https://astro.build), deployed to GitHub Pages at [eoinmurray.info](https://eoinmurray.info).
+[Personal site](https://eoinmurray.info/) built with [Demolab](https://demolab.eoinmurray.info/).
+The homepage template lives in `homepage/`. Register works in `demolab.yaml`.
 
 ## Development
 
+Use the Demolab revision pinned in [the Pages workflow](.github/workflows/pages.yml)
+in a local `.demolab/` checkout. Run these commands from the site root with uv.
+
 ```sh
-bun install
-bun run dev    # http://localhost:3002
-bun run build
+uv run --locked --project .demolab/publishing .demolab/publishing/serve.py dev --port 3007
+uv run --locked --project .demolab/publishing .demolab/publishing/build.py
 ```
 
-Content lives in `src/content/pages/` as markdown files.
+## Deployment
 
-Page URLs use no trailing slash (for example, `/about`). Astro uses
-`trailingSlash: 'never'` locally and builds pages as HTML files so GitHub Pages
-can serve the same extensionless URLs without redirecting to a directory URL.
+Pushes to `main` and manual runs on `main` test the publisher and deploy
+`.build/site/` to GitHub Pages. Only works marked `publish: true` appear on the site.
